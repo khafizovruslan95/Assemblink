@@ -1,0 +1,707 @@
+/* src/pages/Settings/Settings.css */
+
+/* ============================================================
+   ОСНОВНОЙ LAYOUT
+   ============================================================ */
+.settings-layout {
+    display: flex;
+    gap: 40px;
+    margin: 30px auto;
+    max-width: 1200px;
+    align-items: flex-start;
+}
+
+.settings-content-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-sidebar-right {
+    flex: 0 0 220px;
+    position: sticky;
+    top: 140px;
+    align-self: flex-start;
+    height: fit-content;
+    z-index: 90;
+}
+
+/* ============================================================
+   МЕНЮ В ПРАВОЙ КОЛОНКЕ
+   ============================================================ */
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 12px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid #e2eaf3;
+}
+
+.sidebar-btn {
+    background: transparent;
+    border: none;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #2c4f7c;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    text-align: center;
+    border-radius: 0;
+    width: 100%;
+}
+
+.sidebar-btn:hover {
+    background: #f0f6fe;
+    color: #1e6bb8;
+}
+
+.sidebar-btn.active {
+    background: linear-gradient(135deg, #1e4b8f, #3b82f6);
+    color: white;
+    font-weight: 600;
+}
+
+/* ============================================================
+   СОДЕРЖИМОЕ ВКЛАДОК (Аккаунт, Профиль, Подписки)
+   ============================================================ */
+.tab-content {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px 28px;
+    border: 1px solid #e2eaf3;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.tab-content h3 {
+    font-size: 1.4rem;
+    color: #1e4b8f;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   ФОРМЫ (общие стили для текстовых полей, используются в разных вкладках)
+   ============================================================ */
+.settings-form .form-group {
+    margin-bottom: 20px;
+}
+
+.settings-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #2c4f7c;
+}
+
+.settings-form input[type="text"],
+.settings-form input[type="email"],
+.settings-form input[type="password"],
+.settings-form input[type="date"] {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 40px;
+    border: 1px solid #cbdde9;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+    background: #fafcfe;
+    box-sizing: border-box;
+}
+
+.settings-form textarea {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 20px;
+    border: 1px solid #cbdde9;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+    background: #fafcfe;
+    resize: vertical;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.settings-form input:focus,
+.settings-form textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.settings-form input.readonly {
+    background: #f0f4fa;
+    color: #6c8aa6;
+    cursor: not-allowed;
+}
+
+.settings-form small {
+    display: block;
+    margin-top: 4px;
+    color: #6c8aa6;
+    font-size: 0.8rem;
+}
+
+/* ============================================================
+   СООБЩЕНИЯ
+   ============================================================ */
+.settings-error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 10px 16px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+}
+
+.settings-success {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 10px 16px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   КНОПКИ
+   ============================================================ */
+.save-btn {
+    background: linear-gradient(135deg, #1e4b8f, #3b82f6);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.save-btn:hover:not(:disabled) {
+    transform: scale(1.01);
+    box-shadow: 0 6px 20px rgba(30, 75, 143, 0.3);
+}
+
+.save-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.save-btn.secondary {
+    background: #eef3fc;
+    color: #1e4b8f;
+    border: 1px solid #cbdde9;
+}
+
+.save-btn.secondary:hover:not(:disabled) {
+    background: #e2eaf3;
+    box-shadow: none;
+}
+
+/* ============================================================
+   ПОДПИСКИ
+   ============================================================ */
+.subscription-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.subscription-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef2f8;
+}
+
+.subscription-item:last-child {
+    border-bottom: none;
+}
+
+.sub-toggle {
+    padding: 6px 16px;
+    border-radius: 40px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sub-toggle.active {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.sub-toggle.active:hover {
+    background: #fecaca;
+}
+
+.sub-toggle.inactive {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.sub-toggle.inactive:hover {
+    background: #bbf7d0;
+}
+
+/* ============================================================
+   АВАТАР (поле "О себе" растягивается и его можно изменять)
+   ============================================================ */
+.avatar-row {
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+    margin-bottom: 24px;
+}
+
+.avatar-left {
+    flex: 0 0 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-preview-rect {
+    width: 260px;
+    aspect-ratio: 4 / 5;
+    background: #f0f4fa;
+    border: 2px solid #cbdde9;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-preview-rect img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-placeholder {
+    color: #8ba3c2;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 10px;
+}
+
+.avatar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.avatar-actions button {
+    width: 260px;
+    border: none;
+    border-radius: 40px;
+    padding: 8px 0;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.upload-avatar-btn {
+    background: linear-gradient(135deg, #1e4b8f, #3b82f6);
+    color: white;
+}
+
+.upload-avatar-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(30, 75, 143, 0.3);
+}
+
+.avatar-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.avatar-right .form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.avatar-right .form-group textarea {
+    flex: 1 1 auto;
+    min-height: 100px;
+    resize: vertical;
+    overflow: auto;
+}
+
+/* ============================================================
+   ВКЛАДКИ ПРОФИЛЯ (под кнопкой "Выбрать фото")
+   ============================================================ */
+.profile-tabs-wrapper {
+    margin-top: 16px;
+    width: 100%;
+}
+
+.profile-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid #eef2f8;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.profile-tab {
+    background: transparent;
+    border: none;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6c8aa6;
+    cursor: pointer;
+    border-radius: 40px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    position: relative;
+}
+
+.profile-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: linear-gradient(135deg, #1e4b8f, #3b82f6);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.profile-tab:hover {
+    background: #f0f6fe;
+    color: #1e4b8f;
+}
+
+.profile-tab.active {
+    background: linear-gradient(135deg, #1e4b8f, #3b82f6);
+    color: white;
+    box-shadow: 0 4px 14px rgba(30, 75, 143, 0.3);
+}
+
+.profile-tab.active::after {
+    width: 60%;
+}
+
+.profile-tab-content {
+    padding-top: 20px;
+}
+
+.profile-tab-content .form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* Мобильная адаптация вкладок */
+@media (max-width: 768px) {
+    .profile-tabs {
+        border-bottom: none;
+        padding-bottom: 4px;
+        gap: 6px;
+        justify-content: center;
+    }
+    .profile-tab {
+        font-size: 0.8rem;
+        padding: 6px 16px;
+        border: 1px solid #e2eaf3;
+        border-radius: 40px;
+        background: white;
+        color: #2c4f7c;
+    }
+    .profile-tab.active {
+        border-color: #3b82f6;
+        background: linear-gradient(135deg, #1e4b8f, #3b82f6);
+        color: white;
+        box-shadow: 0 2px 8px rgba(30, 75, 143, 0.2);
+    }
+    .profile-tab::after {
+        display: none;
+    }
+    .profile-tab:hover {
+        background: #f0f6fe;
+    }
+}
+
+@media (max-width: 500px) {
+    .profile-tab {
+        font-size: 0.75rem;
+        padding: 4px 12px;
+    }
+}
+
+/* ============================================================
+   ПОИСК (как на главной)
+   ============================================================ */
+.sticky-search {
+    position: sticky;
+    top: 76px;
+    z-index: 89;
+    background: #eef2ff;
+    padding: 12px 0 8px 0;
+    width: 100%;
+}
+
+.action-bar {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.search-wrapper {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #cbdde9;
+    border-radius: 60px;
+    padding: 4px 6px 4px 18px;
+    transition: all 0.2s;
+    gap: 8px;
+}
+
+.search-wrapper:focus-within {
+    border-color: #8db0d0;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.search-wrapper input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px 0;
+    font-size: 0.9rem;
+    min-width: 120px;
+    color: #1e2f3e;
+}
+
+.search-wrapper input::placeholder {
+    color: #8ba3c2;
+}
+
+.category-chips {
+    display: flex;
+    gap: 6px;
+    border-left: 1px solid #d4e0ec;
+    padding-left: 12px;
+    margin-left: 4px;
+}
+
+.cat-chip {
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 40px;
+    font-weight: 500;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    color: #3a668f;
+}
+
+.cat-chip.active {
+    background: linear-gradient(135deg, #1e4b8f, #3b82f6);
+    color: white;
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.cat-chip:hover:not(.active) {
+    background: #e0edfd;
+    color: #1e4b8f;
+}
+
+.search-wrapper button {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 40px;
+    transition: background 0.2s;
+    color: #3a668f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-wrapper button img {
+    width: 24px;
+    height: 24px;
+    display: block;
+    object-fit: contain;
+}
+
+.search-wrapper button:hover {
+    background: #e6f0ff;
+    color: #1e6bb8;
+}
+
+.action-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 214px;
+    margin-left: auto;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #2c5a8c;
+    transition: color 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.icon-btn img {
+    width: 30px;
+    height: 30px;
+    display: block;
+    object-fit: contain;
+}
+
+.icon-btn:hover {
+    color: #1e6bb8;
+    transform: scale(1.05);
+}
+
+/* ============================================================
+   АДАПТИВНОСТЬ
+   ============================================================ */
+@media (max-width: 768px) {
+    .settings-layout {
+        flex-direction: column-reverse;
+        gap: 20px;
+    }
+    .settings-sidebar-right {
+        flex: 1;
+        position: static;
+        width: 100%;
+        z-index: auto;
+    }
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 8px 0;
+        border-radius: 12px;
+    }
+    .sidebar-btn {
+        width: auto;
+        padding: 8px 16px;
+        border-radius: 40px;
+        text-align: center;
+    }
+    .tab-content {
+        padding: 16px 18px;
+    }
+    .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-wrapper {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+    .category-chips {
+        border-left: none;
+        border-top: 1px solid #d4e0ec;
+        padding: 8px 0 0 0;
+        width: 100%;
+        overflow-x: auto;
+    }
+    .action-icons {
+        justify-content: center;
+        margin-left: 0;
+        width: 100%;
+        padding: 4px 0;
+    }
+    .sticky-search {
+        top: 72px;
+    }
+
+    .avatar-row {
+        flex-direction: column;
+        align-items: center;
+    }
+    .avatar-left {
+        flex: 1;
+        width: 100%;
+        align-items: center;
+    }
+    .avatar-preview-rect {
+        width: 260px;
+    }
+    .avatar-actions button {
+        width: 260px;
+    }
+    .avatar-right {
+        width: 100%;
+        margin-top: 16px;
+    }
+    .avatar-right .form-group textarea {
+        min-height: 120px;
+    }
+
+    .profile-tabs {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .profile-tab {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 500px) {
+    .tab-content {
+        padding: 12px 14px;
+    }
+    .settings-form input[type="text"],
+    .settings-form input[type="email"],
+    .settings-form input[type="password"],
+    .settings-form input[type="date"],
+    .settings-form textarea {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+    .save-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+    .avatar-preview-rect {
+        width: 200px;
+    }
+    .avatar-actions button {
+        width: 200px;
+    }
+    .profile-tab {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+}

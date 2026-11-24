@@ -1,0 +1,253 @@
+/* src/pages/Community/Community.css – уникальные стили для сообщества */
+
+.community-page .main-content-row {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+  align-items: flex-start;
+}
+
+.community-page .content-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Сетка карточек */
+.community-page .community-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.community-page .community-card {
+  background: white;
+  border-radius: 24px;
+  padding: 20px;
+  border: 1px solid #e2eaf3;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.community-page .community-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+  border-color: #b9d0f0;
+}
+
+.community-page .community-avatar {
+  font-size: 4rem;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.community-page .community-info {
+  width: 100%;
+}
+
+.community-page .community-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0e3a60;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.community-page .company-badge {
+  font-size: 0.6rem;
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.community-page .community-specialization {
+  font-size: 0.85rem;
+  color: #5f7f9e;
+  margin-bottom: 8px;
+}
+
+.community-page .community-stats {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: #4a627a;
+  margin-bottom: 12px;
+}
+
+.community-page .community-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.community-page .follow-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 6px 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.community-page .follow-btn:hover {
+  background: #2563eb;
+}
+
+.community-page .follow-btn.following {
+  background: #eef2ff;
+  color: #1e4b8f;
+}
+
+.community-page .chat-btn-small {
+  background: none;
+  border: 1px solid #cbdde9;
+  border-radius: 40px;
+  padding: 6px 14px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #4a627a;
+}
+
+.community-page .chat-btn-small:hover {
+  background: #eef3fc;
+  border-color: #8db0d0;
+}
+
+.no-results-community {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6082a8;
+  font-size: 1.1rem;
+  grid-column: 1 / -1;
+}
+
+/* ===== Боковая панель рекламы ===== */
+.community-page .ad-sidebar {
+  flex: 0 0 280px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.community-page .ad-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #0e3a60;
+  margin-bottom: 4px;
+}
+
+.community-page .ad-banner {
+  background: linear-gradient(145deg, rgba(246, 249, 252, 0.9), rgba(235, 242, 250, 0.9));
+  border-radius: 20px;
+  padding: 24px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  backdrop-filter: blur(2px);
+  text-align: center;
+}
+
+.community-page .ad-banner span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.community-page .ad-text {
+  font-size: 0.9rem;
+  color: #2c4f7c;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.community-page .ad-button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 8px 24px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.community-page .ad-button:hover {
+  background: #2563eb;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 1024px) {
+  .community-page .ad-sidebar {
+    flex: 0 0 220px;
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 860px) {
+  .community-page .main-content-row {
+    flex-direction: column;
+  }
+  .community-page .ad-sidebar {
+    flex: 1 1 100%;
+    max-width: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .community-page .ad-banner {
+    flex: 1;
+    min-width: 200px;
+  }
+  .community-page .community-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .community-page .community-card {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+    gap: 16px;
+  }
+  .community-page .community-avatar {
+    width: 70px;
+    height: 70px;
+    font-size: 2.8rem;
+    flex-shrink: 0;
+  }
+  .community-page .community-info {
+    text-align: left;
+  }
+  .community-page .community-name {
+    justify-content: flex-start;
+  }
+  .community-page .community-stats {
+    justify-content: flex-start;
+  }
+  .community-page .community-actions {
+    justify-content: flex-start;
+  }
+}

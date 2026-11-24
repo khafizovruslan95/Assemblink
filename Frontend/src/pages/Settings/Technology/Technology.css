@@ -1,0 +1,487 @@
+/* src/pages/Settings/Technology/Technology.css */
+
+.technology-section {
+    /* padding-top: 20px; — УБРАНО */
+    /* margin-top: 24px; — УБРАНО */
+    /* border-top: 1px solid #eef2f8; — УБРАНО */
+}
+
+.technology-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px; /* как в Skills */
+}
+
+.technology-header label {
+    font-weight: 600;
+    color: #2c4f7c;
+    font-size: 1rem;
+}
+
+.add-technology-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 6px 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.add-technology-btn:hover {
+    background: #2563eb;
+}
+
+.technology-card {
+    background: #f9fbfd;
+    border: 1px solid #e2eaf3;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.technology-card-body .form-group {
+    margin-bottom: 12px;
+}
+
+.technology-card-body .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: #2c4f7c;
+}
+
+/* Строка: Название + Уровень */
+.technology-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.tech-name-level {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.tech-name-input {
+    flex: 2;
+    min-width: 150px;
+    padding: 8px 14px;
+    border-radius: 40px;
+    border: 1px solid #cbdde9;
+    font-size: 0.95rem;
+    background: #fafcfe;
+    transition: border-color 0.2s;
+}
+
+.tech-name-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.tech-level-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 120px;
+}
+
+.tech-level-slider {
+    flex: 1;
+    min-width: 80px;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #d9e2ef;
+    border-radius: 4px;
+    outline: none;
+    transition: background 0.2s;
+}
+
+.tech-level-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.tech-level-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.tech-level-value {
+    font-weight: 600;
+    color: #2c4f7c;
+    min-width: 40px;
+    text-align: right;
+}
+
+.remove-technology-btn {
+    background: transparent;
+    border: none;
+    color: #9aaec2;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: color 0.2s, transform 0.1s;
+}
+
+.remove-technology-btn:hover {
+    color: #b91c1c;
+    transform: scale(1.1);
+}
+
+/* ===== Список реализаций ===== */
+.implementations-group {
+    margin-top: 4px;
+}
+
+.implementations-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.implementations-header label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #2c4f7c;
+    margin: 0;
+}
+
+.add-implementation-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 4px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.add-implementation-btn:hover {
+    background: #2563eb;
+}
+
+.implementations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.implementation-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.implementation-input {
+    flex: 1;
+    padding: 6px 14px;
+    border-radius: 40px;
+    border: 1px solid #cbdde9;
+    font-size: 0.9rem;
+    background: #fafcfe;
+    transition: border-color 0.2s;
+}
+
+.implementation-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.remove-implementation-btn {
+    background: transparent;
+    border: none;
+    color: #9aaec2;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: color 0.2s, transform 0.1s;
+}
+
+.remove-implementation-btn:hover {
+    color: #b91c1c;
+    transform: scale(1.1);
+}
+
+.implementations-empty {
+    color: #8ba3c2;
+    font-size: 0.85rem;
+    padding: 4px 0;
+}
+
+/* Описание */
+.tech-description-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 1px solid #cbdde9;
+    font-size: 0.95rem;
+    background: #fafcfe;
+    resize: vertical;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.tech-description-textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Слайдер */
+.tech-slider-section {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.tech-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.tech-add-btn {
+    flex: 0 0 80px;
+    height: 80px;
+    border: 2px dashed #cbdde9;
+    border-radius: 8px;
+    background: #f8faff;
+    color: #3b82f6;
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tech-add-btn:hover {
+    border-color: #3b82f6;
+    background: #eef4ff;
+}
+
+.tech-slider-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 4px 0;
+    scroll-behavior: smooth;
+    flex: 0 0 auto;
+    width: calc((80px + 12px) * 5 - 12px);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.tech-slider-container::-webkit-scrollbar {
+    display: none;
+}
+
+.tech-slider-item-wrapper {
+    position: relative;
+    flex: 0 0 80px;
+    height: 80px;
+    flex-shrink: 0;
+}
+
+.tech-slider-item {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #d9e2ef;
+    background: #f0f4fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tech-slider-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tech-slider-item .slider-placeholder {
+    color: #8ba3c2;
+    font-size: 0.7rem;
+    text-align: center;
+}
+
+.tech-slider-remove {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(185, 28, 28, 0.85);
+    color: white;
+    border: none;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s;
+    padding: 0;
+}
+
+.tech-slider-item-wrapper:hover .tech-slider-remove {
+    opacity: 1;
+}
+
+.tech-slider-remove:hover {
+    background: #b91c1c;
+}
+
+.tech-pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    padding: 4px 0;
+}
+
+.tech-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d9e2ef;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    padding: 0;
+}
+
+.tech-dot:hover {
+    background: #8db0d0;
+    transform: scale(1.15);
+}
+
+.tech-dot.active {
+    background: #3b82f6;
+    transform: scale(1.15);
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .tech-name-level {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .tech-level-wrapper {
+        flex-wrap: wrap;
+    }
+    .implementation-item {
+        flex-wrap: wrap;
+    }
+    .implementation-input {
+        flex: 1 1 100%;
+    }
+    .remove-implementation-btn {
+        align-self: flex-start;
+    }
+    .tech-slider-section {
+        max-width: 420px;
+    }
+    .tech-slider-row {
+        gap: 10px;
+    }
+    .tech-add-btn {
+        flex: 0 0 60px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+    .tech-slider-container {
+        width: calc((60px + 10px) * 5 - 10px);
+        gap: 10px;
+    }
+    .tech-slider-item-wrapper {
+        flex: 0 0 60px;
+        height: 60px;
+    }
+    .tech-slider-remove {
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+    }
+    .tech-dot {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+@media (max-width: 500px) {
+    .add-implementation-btn {
+        font-size: 0.7rem;
+        padding: 3px 10px;
+    }
+    .implementation-input {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+    }
+    .tech-slider-section {
+        max-width: 340px;
+    }
+    .tech-slider-row {
+        gap: 8px;
+    }
+    .tech-add-btn {
+        flex: 0 0 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    .tech-slider-container {
+        width: calc((50px + 8px) * 5 - 8px);
+        gap: 8px;
+    }
+    .tech-slider-item-wrapper {
+        flex: 0 0 50px;
+        height: 50px;
+    }
+    .tech-slider-remove {
+        width: 14px;
+        height: 14px;
+        font-size: 9px;
+    }
+    .tech-dot {
+        width: 7px;
+        height: 7px;
+    }
+}

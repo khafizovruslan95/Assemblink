@@ -1,0 +1,319 @@
+/* src/pages/Settings/Skills/Skills.css */
+
+.skills-container {
+    width: 100%;
+}
+
+.skills-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.skills-header label {
+    font-weight: 600;
+    color: #2c4f7c;
+    font-size: 1rem;
+}
+
+.add-skill-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 6px 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.add-skill-btn:hover {
+    background: #2563eb;
+}
+
+.skill-card {
+    background: #f9fbfd;
+    border: 1px solid #e2eaf3;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.skill-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    gap: 12px;
+}
+
+.skill-name-level {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.skill-name-input {
+    flex: 2;
+    min-width: 150px;
+    padding: 8px 14px;
+    border-radius: 40px;
+    border: 1px solid #cbdde9;
+    font-size: 0.95rem;
+    background: #fafcfe;
+    transition: border-color 0.2s;
+}
+
+.skill-name-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.skill-level-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 120px;
+}
+
+.skill-level-slider {
+    flex: 1;
+    min-width: 80px;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #d9e2ef;
+    border-radius: 4px;
+    outline: none;
+    transition: background 0.2s;
+}
+
+.skill-level-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.skill-level-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.skill-level-value {
+    font-weight: 600;
+    color: #2c4f7c;
+    min-width: 40px;
+    text-align: right;
+}
+
+.remove-skill-btn {
+    background: transparent;
+    border: none;
+    color: #9aaec2;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: color 0.2s, transform 0.1s;
+}
+
+.remove-skill-btn:hover {
+    color: #b91c1c;
+    transform: scale(1.1);
+}
+
+.skill-description {
+    margin: 8px 0 12px 0;
+}
+
+.skill-description-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 1px solid #cbdde9;
+    font-size: 0.95rem;
+    background: #fafcfe;
+    resize: vertical;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.skill-description-textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Галерея изображений (как в Education) */
+.skill-gallery-section {
+    margin-top: 8px;
+}
+
+.skill-gallery-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.skill-add-image-btn {
+    flex: 0 0 80px;
+    height: 80px;
+    border: 2px dashed #cbdde9;
+    border-radius: 8px;
+    background: #f8faff;
+    color: #3b82f6;
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skill-add-image-btn:hover {
+    border-color: #3b82f6;
+    background: #eef4ff;
+}
+
+.skill-gallery-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 4px 0;
+    scroll-behavior: smooth;
+    flex: 1;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.skill-gallery-container::-webkit-scrollbar {
+    display: none;
+}
+
+.skill-gallery-item-wrapper {
+    position: relative;
+    flex: 0 0 80px;
+    height: 80px;
+    flex-shrink: 0;
+}
+
+.skill-gallery-item {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #d9e2ef;
+    background: #f0f4fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skill-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.skill-gallery-placeholder {
+    color: #8ba3c2;
+    font-size: 0.7rem;
+    text-align: center;
+    padding: 4px;
+}
+
+.skill-gallery-remove {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(185, 28, 28, 0.85);
+    color: white;
+    border: none;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s;
+    padding: 0;
+}
+
+.skill-gallery-item-wrapper:hover .skill-gallery-remove {
+    opacity: 1;
+}
+
+.skill-gallery-remove:hover {
+    background: #b91c1c;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .skill-name-level {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .skill-level-wrapper {
+        flex-wrap: wrap;
+    }
+    .skill-add-image-btn {
+        flex: 0 0 60px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+    .skill-gallery-item-wrapper {
+        flex: 0 0 60px;
+        height: 60px;
+    }
+    .skill-gallery-remove {
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 500px) {
+    .skill-add-image-btn {
+        flex: 0 0 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    .skill-gallery-item-wrapper {
+        flex: 0 0 50px;
+        height: 50px;
+    }
+    .skill-gallery-remove {
+        width: 14px;
+        height: 14px;
+        font-size: 9px;
+    }
+    .skill-name-input {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+    }
+    .skill-description-textarea {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+    }
+}

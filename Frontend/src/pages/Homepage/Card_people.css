@@ -1,0 +1,230 @@
+/* src/pages/Homepage/Card_people.css */
+
+.card-people-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card-people {
+  background: #ffffff;
+  border-radius: 32px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  box-shadow: 10px 10px 10px -5px rgba(174, 192, 214, 0.5);
+  display: flex;
+  flex-direction: column;
+  height: 480px;
+}
+
+.card-people:hover {
+  transform: translateY(-4px);
+  border-color: #b9d0f0;
+  box-shadow: 12px 12px 15px -5px rgba(174, 192, 214, 0.6);
+}
+
+.card-people-img {
+  width: 92.5%;
+  aspect-ratio: 1 / 1;
+  background: #000000;
+  border-radius: 20px;
+  margin: 3.75% auto 0;
+  flex-shrink: 0;
+  box-shadow: 2px 2px 4px 1px rgba(0, 0, 0, 0.25);
+}
+
+.card-people-info {
+  padding: 12px 5% 3.75%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* распределяем пространство между блоками */
+  min-height: 0;
+}
+
+.card-people-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #0e3a60;
+  line-height: 1.3;
+  margin: 0 0 6px 0;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.card-people-divider {
+  border: none;
+  border-top: 1px solid #d0dce8;
+  margin: 0 auto 6px auto;
+  width: 60%;
+  flex-shrink: 0;
+}
+
+/* ===== КОНТЕЙНЕР ДЛЯ КОМПАНИИ И СТАТИСТИКИ ===== */
+.card-people-content {
+  flex: 1;                       /* занимает всё доступное пространство между divider и кнопкой */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;       /* центрируем по вертикали внутри этого блока */
+  gap: 8px;                      /* отступ между компанией и статистикой */
+  min-height: 0;
+}
+
+.card-people-company {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.card-people-company-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3b82f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.card-people-company-name {
+  font-size: 0.8rem;
+  color: #1e293b;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.card-people-company-text {
+  font-size: 0.8rem;
+  color: #1e293b;
+  font-weight: 500;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.card-people-stats {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.card-people-followers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.followers-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.followers-count {
+  font-size: 0.85rem;
+  color: #0e3a60;
+  font-weight: 500;
+}
+
+.card-people-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rating-star {
+  font-size: 1rem;
+  color: #f5b342;
+  font-weight: 600;
+}
+
+.rating-value {
+  font-size: 0.85rem;
+  color: #0e3a60;
+  font-weight: 500;
+}
+
+.card-people-btn {
+  margin-top: 0;          /* убираем auto — теперь распределение через justify-content: space-between */
+  align-self: center;
+  width: 92.5%;
+  padding: 8px 0;
+  background: linear-gradient(135deg, #1e4b8f, #3b82f6);
+  border: none;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  flex-shrink: 0;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.card-people-btn:hover {
+  background: linear-gradient(135deg, #1a3f7a, #2563eb);
+  transform: scale(1.02);
+}
+
+.card-people-btn:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 600px) {
+  .card-people {
+    height: 400px;
+  }
+  .card-people-img {
+    width: 90%;
+    margin: 5% auto 0;
+  }
+  .card-people-info {
+    padding: 10px 5% 5%;
+  }
+  .card-people-name {
+    font-size: 0.9rem;
+  }
+  .card-people-divider {
+    width: 70%;
+  }
+  .card-people-company-logo {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+  .card-people-company-name,
+  .card-people-company-text {
+    font-size: 0.7rem;
+  }
+  .card-people-stats {
+    gap: 12px;
+  }
+  .followers-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .followers-count,
+  .rating-value {
+    font-size: 0.75rem;
+  }
+  .rating-star {
+    font-size: 0.9rem;
+  }
+  .card-people-btn {
+    width: 90%;
+    padding: 6px 0;
+    font-size: 0.75rem;
+  }
+}

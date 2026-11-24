@@ -1,0 +1,14 @@
+.env
+**/venv
+**/.venv
+**/__pycache__
+**/*.pyc
+**/node_modules
+**/dist
+**/staticfiles
+**/media
+# Дополнительные исключения
+*.bak
+*.sqlite3
+assemblink_db
+*.txt

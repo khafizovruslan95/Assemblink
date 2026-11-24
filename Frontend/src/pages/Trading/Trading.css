@@ -1,0 +1,168 @@
+/* src/pages/Trading/Trading.css – уникальные стили для торговой площадки */
+
+.trading-page .trading-content {
+  width: 100%;
+  padding: 0 32px;
+  margin: 32px 0 60px;
+  box-sizing: border-box;
+}
+
+/* Вкладки */
+.trading-page .trading-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid #e2eaf3;
+  padding-bottom: 12px;
+  margin-bottom: 28px;
+  justify-content: flex-start;
+}
+
+.trading-page .trading-tab {
+  background: none;
+  border: none;
+  padding: 8px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 40px;
+  color: #5f7f9e;
+  transition: 0.2s;
+}
+
+.trading-page .trading-tab.active {
+  background: #3b82f6;
+  color: white;
+}
+
+.trading-page .trading-tab:hover:not(.active) {
+  background: #eef3fc;
+  color: #1e4b8f;
+}
+
+/* Список карточек (вертикальный) */
+.trading-page .trading-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.trading-page .trading-card {
+  background: white;
+  border-radius: 28px;
+  border: 1px solid #e2eaf3;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.trading-page .trading-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -12px rgba(0,0,0,0.1);
+}
+
+.trading-page .trading-card-icon {
+  flex: 0 0 70px;
+  height: 70px;
+  background: #e6f0fe;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+.trading-page .trading-card-info {
+  flex: 3;
+  min-width: 180px;
+}
+
+.trading-page .trading-card-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: #0e3a60;
+}
+
+.trading-page .trading-card-desc {
+  font-size: 0.85rem;
+  color: #5f7f9e;
+  line-height: 1.4;
+}
+
+.trading-page .trading-card-action {
+  flex: 0 0 auto;
+}
+
+.trading-page .trading-card-btn {
+  background: #eff3f8;
+  border: 1px solid #cbdde9;
+  border-radius: 40px;
+  padding: 8px 24px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #1e4b8f;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.trading-page .trading-card-btn:hover {
+  background: #eef3fc;
+  border-color: #8db0d0;
+}
+
+.no-results-trading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6082a8;
+  font-size: 1.1rem;
+  width: 100%;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 860px) {
+  .trading-page .trading-content {
+    padding: 0 20px;
+  }
+  .trading-page .trading-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .trading-page .trading-card-action {
+    align-self: flex-end;
+  }
+  .trading-page .trading-tabs {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .trading-page .trading-tab {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .trading-page .trading-card-icon {
+    flex: 0 0 50px;
+    height: 50px;
+    font-size: 1.8rem;
+  }
+  .trading-page .trading-card-title {
+    font-size: 1rem;
+  }
+  .trading-page .trading-card-btn {
+    padding: 6px 16px;
+    font-size: 0.8rem;
+  }
+}

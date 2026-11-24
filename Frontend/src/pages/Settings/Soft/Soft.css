@@ -1,0 +1,96 @@
+/* src/pages/Settings/Soft/Soft.css */
+
+.soft-section {
+    width: 100%;
+}
+
+.soft-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.soft-header label {
+    font-weight: 600;
+    color: #2c4f7c;
+    font-size: 1rem;
+}
+
+.add-soft-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 6px 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.add-soft-btn:hover {
+    background: #2563eb;
+}
+
+.soft-card {
+    background: #f9fbfd;
+    border: 1px solid #e2eaf3;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.soft-card-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.soft-name-input {
+    flex: 1;
+    padding: 8px 14px;
+    border-radius: 40px;
+    border: 1px solid #cbdde9;
+    font-size: 0.95rem;
+    background: #fafcfe;
+    transition: border-color 0.2s;
+}
+
+.soft-name-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.remove-soft-btn {
+    background: transparent;
+    border: none;
+    color: #9aaec2;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: color 0.2s, transform 0.1s;
+}
+
+.remove-soft-btn:hover {
+    color: #b91c1c;
+    transform: scale(1.1);
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .soft-card {
+        flex-wrap: wrap;
+    }
+    .soft-card-content {
+        flex-wrap: wrap;
+    }
+    .soft-name-input {
+        flex: 1 1 100%;
+    }
+}
