@@ -13,6 +13,8 @@ services:
   backend:
     build: ./Backend
     env_file: .env
+    ports:
+      - "8000:8000" 
     volumes:
       - static:/app/staticfiles
       - media:/app/media

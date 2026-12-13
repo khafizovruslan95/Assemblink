@@ -5,14 +5,12 @@ import axios from 'axios';
 import { getMyServices } from '../../api/services';
 import './Homepage.css';
 
-// Импорты различных карточек
-import Card from './Card';                       // общий (запасной)
-import Card_production from './Card_production'; // для товаров
-import Card_3dmodels from './Card_3dmodels';     // для 3D-моделей
-import Card_people from './Card_people';         // для людей
+import Card from './Card';
+import Card_production from './Card_production';
+import Card_3dmodels from './Card_3dmodels';
+import Card_people from './Card_people';
 import React from 'react';
 
-// Импорты иконок (PNG)
 import cartIcon from './icons/basket.png';
 import favoriteIcon from './icons/favorite.png';
 import ordersIcon from './icons/orders.png';
@@ -21,7 +19,6 @@ import searchIcon from './icons/search.png';
 import arrowLeftIcon from './icons/ArrowLeft.png';
 import arrowRightIcon from './icons/ArrowRight.png';
 
-// Импорт изображений для слайдера
 import img1 from './images_slider/Photo1.png';
 import img2 from './images_slider/Photo2.jpg';
 import img3 from './images_slider/Photo3.jpg';
@@ -43,9 +40,10 @@ function Homepage() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // ⬇️ Категория теперь не выбирается по умолчанию
   const [category, setCategory] = useState(() => {
     const urlCat = searchParams.get('category');
-    return CATEGORY_ITEMS.some((c) => c.key === urlCat) ? urlCat : 'products';
+    return CATEGORY_ITEMS.some((c) => c.key === urlCat) ? urlCat : null;
   });
 
   const [availableCodes, setAvailableCodes] = useState(ALL_CATEGORY_CODES);
@@ -62,10 +60,14 @@ function Homepage() {
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [slideIndex, setSlideIndex] = useState(0);
 
+  // Синхронизация с URL: если в URL появилась категория — ставим её,
+  // если URL очистился — снимаем выбор (null).
   useEffect(() => {
     const urlCat = searchParams.get('category');
     if (urlCat && CATEGORY_ITEMS.some((c) => c.key === urlCat)) {
       setCategory(urlCat);
+    } else if (!urlCat) {
+      setCategory(null);
     }
   }, [searchParams]);
 
@@ -77,7 +79,6 @@ function Homepage() {
     { src: img5, alt: 'Слайд 5' },
   ];
 
-  // ----- ГЕНЕРАЦИЯ МОК-ДАННЫХ (ТОВАРЫ + КОМПАНИИ) -----
   const generateMockProjects = () => {
     const allProjects = [];
     const productNames = ["Интеллектуальный датчик",
@@ -97,13 +98,12 @@ function Homepage() {
     const materialOptions = ["plastic", "metal", "composite", "ceramic"];
     const ratingOptions = [3.2, 4.0, 4.3, 4.7, 4.9];
     const costOptions = [300, 800, 1500, 3000, 7000, 12000];
-    
+
     const getRandomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const getRandomNumber = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-    let idCounter = 10000; 
+    let idCounter = 10000;
 
-    // 1. Товары (моки)
     for (let i = 0; i < 28; i++) {
       allProjects.push({
         id: idCounter++,
@@ -124,7 +124,6 @@ function Homepage() {
       });
     }
 
-    // 2. Компании (моки)
     for (let i = 0; i < 18; i++) {
       let company = getRandomItem(companyNames);
       allProjects.push({
@@ -149,7 +148,6 @@ function Homepage() {
     return allProjects;
   };
 
-  // ----- ЗАГРУЗКА ДОСТУПНЫХ КАТЕГОРИЙ -----
   useEffect(() => {
     getMyServices()
       .then((items) => {
@@ -163,16 +161,8 @@ function Homepage() {
       });
   }, []);
 
-  useEffect(() => {
-    const visibleKeys = CATEGORY_ITEMS
-      .filter((c) => availableCodes.includes(c.code))
-      .map((c) => c.key);
+  // ⛔ Удалён useEffect, который автоматически выставлял первую доступную категорию
 
-    if (visibleKeys.length === 0) return;
-    if (!visibleKeys.includes(category)) setCategory(visibleKeys[0]);
-  }, [availableCodes, category]);
-
-  // ----- ЗАГРУЗКА ДАННЫХ С БЭКЕНДА -----
   useEffect(() => {
     const mockProjects = generateMockProjects();
 
@@ -186,26 +176,24 @@ function Homepage() {
         return { data: [] };
       })
     ]).then(([productsResponse, usersResponse]) => {
-      
-      // Маппим реальные 3D-модели с бэкенда
+
       const realModels = productsResponse.data.map(item => ({
         id: item.id,
-        category: '3dmodels', 
+        category: '3dmodels',
         title: item.title,
         author: item.author_name || 'Автор',
-        authorId: item.author_id || null, 
+        authorId: item.author_id || null,
         rating: item.rating || 0,
         cost: Number(item.price) || 0,
         views: item.views || 0,
         likes: 0,
-        main_image: item.main_image, // <-- Добавили картинку
-        productType: 'electronics', 
+        main_image: item.main_image,
+        productType: 'electronics',
         technology: 'ai',
         material: 'composite',
         stock: 10,
       }));
 
-      // Маппим пользователей
       const users = usersResponse.data.map(user => ({
         id: user.id,
         category: 'people',
@@ -231,22 +219,27 @@ function Homepage() {
     });
   }, []);
 
-  // ----- ФУНКЦИИ ФИЛЬТРАЦИИ -----
+  // ⬇️ Если категория не выбрана — показываем все проекты, иначе фильтруем по категории
   const getFilteredProjects = () => {
-    let filtered = projects.filter(p => p.category === category);
+    let filtered = category
+      ? projects.filter(p => p.category === category)
+      : projects.slice();
+
     if (searchQuery.trim() !== '') {
       const q = searchQuery.trim().toLowerCase();
-      filtered = filtered.filter(p => p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q));
+      filtered = filtered.filter(p =>
+        p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q)
+      );
     }
     if (filters.productTypes.length > 0) filtered = filtered.filter(p => filters.productTypes.includes(p.productType));
     if (filters.technologies.length > 0) filtered = filtered.filter(p => filters.technologies.includes(p.technology));
     if (filters.materials.length > 0) filtered = filtered.filter(p => filters.materials.includes(p.material));
-    
+
     if (filters.rating !== 'all') {
       if (filters.rating === '4') filtered = filtered.filter(p => p.rating >= 4.0);
       else if (filters.rating === '4.5') filtered = filtered.filter(p => p.rating >= 4.5);
     }
-    
+
     if (filters.free) {
       filtered = filtered.filter(p => p.cost === 0);
     } else {
@@ -259,10 +252,15 @@ function Homepage() {
 
   const filteredProjects = getFilteredProjects();
 
-  // ----- ОБРАБОТЧИКИ СОБЫТИЙ -----
+  // ⬇️ Клик по активной вкладке снимает выбор (банер возвращается)
   const handleCategoryChange = (cat) => {
-    setCategory(cat);
-    setSearchParams({ category: cat }, { replace: true });
+    if (category === cat) {
+      setCategory(null);
+      setSearchParams({}, { replace: true });
+    } else {
+      setCategory(cat);
+      setSearchParams({ category: cat }, { replace: true });
+    }
   };
 
   const handleSearch = () => {
@@ -280,7 +278,7 @@ function Homepage() {
     const checkboxes = container.querySelectorAll('.select-dropdown input[type="checkbox"]');
     return Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
   };
-  
+
   const handleApplyFilters = () => {
     const productTypes = getSelectedValues('productTypeSelect');
     const technologies = getSelectedValues('techSelect');
@@ -301,7 +299,7 @@ function Homepage() {
     setFilters({ productTypes, technologies, materials, rating, priceMin, priceMax, free });
     closePanel();
   };
-  
+
   const handleResetFilters = () => {
     document.querySelectorAll('.custom-select .select-dropdown input[type="checkbox"]').forEach(cb => cb.checked = false);
     const ratingSelect = document.getElementById('filterRating');
@@ -323,7 +321,7 @@ function Homepage() {
     });
     closePanel();
   };
-  
+
   const togglePriceFields = (e) => {
     const disabled = e.target.checked;
     const priceMinInput = document.getElementById('priceMin');
@@ -336,7 +334,6 @@ function Homepage() {
     }
   };
 
-  // ----- ЗАКРЫТИЕ ПАНЕЛИ ПО КЛИКУ ВНЕ -----
   useEffect(() => {
     const handleClickOutside = (e) => {
       const panel = document.getElementById('slidePanel');
@@ -349,7 +346,6 @@ function Homepage() {
     return () => document.removeEventListener('click', handleClickOutside);
   }, [isPanelOpen]);
 
-  // ----- УПРАВЛЕНИЕ СЛАЙДЕРОМ -----
   const goToSlide = (index) => {
     if (index < 0) index = slides.length - 1;
     if (index >= slides.length) index = 0;
@@ -358,9 +354,8 @@ function Homepage() {
 
   const formatNumber = (num) => num > 9999 ? (num / 1000).toFixed(1) + 'K' : num.toString();
 
-  // ----- ВЫБОР КОМПОНЕНТА КАРТОЧКИ -----
-  const getCardComponent = (category) => {
-    switch (category) {
+  const getCardComponent = (cat) => {
+    switch (cat) {
       case 'products': return Card_production;
       case '3dmodels': return Card_3dmodels;
       case 'people': return Card_people;
@@ -369,7 +364,6 @@ function Homepage() {
     }
   };
 
-  // ----- РЕНДЕР -----
   if (loading) {
     return <div className="main-container">Загрузка...</div>;
   }
@@ -380,7 +374,6 @@ function Homepage() {
 
   return (
     <>
-      {/* Панель фильтра */}
       <div className={`slide-panel ${isPanelOpen ? 'open' : ''}`} id="slidePanel">
         <div className="panel-header">
           <span>Фильтры</span>
@@ -450,7 +443,6 @@ function Homepage() {
         </div>
       </div>
 
-      {/* Строка поиска */}
       <div className="sticky-search">
         <div className="main-container">
           <div className="action-bar">
@@ -490,51 +482,51 @@ function Homepage() {
         </div>
       </div>
 
-      {/* Основной контент */}
       <div className={`main-content-wrapper ${isPanelOpen ? 'filter-open' : ''}`}>
         <div className="main-container">
-          {/* ===== СЛАЙДЕР ===== */}
-          <div className="slider-section">
-            <div className="slider-container-fullwidth">
-              <div className="slider-frame-fullwidth">
-                <div className="slider-slide-fullwidth">
-                  <img
-                    src={slides[slideIndex].src}
-                    alt={slides[slideIndex].alt}
-                    className="slide-image-full"
-                  />
+          {/* ⬇️ Слайдер рендерится только пока категория не выбрана */}
+          {!category && (
+            <div className="slider-section">
+              <div className="slider-container-fullwidth">
+                <div className="slider-frame-fullwidth">
+                  <div className="slider-slide-fullwidth">
+                    <img
+                      src={slides[slideIndex].src}
+                      alt={slides[slideIndex].alt}
+                      className="slide-image-full"
+                    />
 
-                  <button
-                    className="slider-arrow left"
-                    onClick={() => goToSlide(slideIndex - 1)}
-                    aria-label="Предыдущий слайд"
-                  >
-                    <img src={arrowLeftIcon} alt="Назад" />
-                  </button>
+                    <button
+                      className="slider-arrow left"
+                      onClick={() => goToSlide(slideIndex - 1)}
+                      aria-label="Предыдущий слайд"
+                    >
+                      <img src={arrowLeftIcon} alt="Назад" />
+                    </button>
 
-                  <button
-                    className="slider-arrow right"
-                    onClick={() => goToSlide(slideIndex + 1)}
-                    aria-label="Следующий слайд"
-                  >
-                    <img src={arrowRightIcon} alt="Вперёд" />
-                  </button>
+                    <button
+                      className="slider-arrow right"
+                      onClick={() => goToSlide(slideIndex + 1)}
+                      aria-label="Следующий слайд"
+                    >
+                      <img src={arrowRightIcon} alt="Вперёд" />
+                    </button>
 
-                  <div className="slider-dots-full">
-                    {slides.map((_, idx) => (
-                      <span
-                        key={idx}
-                        className={`dot-full ${idx === slideIndex ? 'active' : ''}`}
-                        onClick={(e) => { e.stopPropagation(); goToSlide(idx); }}
-                      />
-                    ))}
+                    <div className="slider-dots-full">
+                      {slides.map((_, idx) => (
+                        <span
+                          key={idx}
+                          className={`dot-full ${idx === slideIndex ? 'active' : ''}`}
+                          onClick={(e) => { e.stopPropagation(); goToSlide(idx); }}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          )}
 
-          {/* Сетка проектов */}
           <div className="projects-grid">
             {visibleCategories.length === 0 ? (
               <div className="no-results">Для вашей группы не настроен ни один раздел главной.</div>

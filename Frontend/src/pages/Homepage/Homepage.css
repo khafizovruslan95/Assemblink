@@ -130,14 +130,14 @@
     color: #1e6bb8;
 }
 
-/* ===== Блок иконок – фиксированная ширина 214px, центрирование по горизонтали ===== */
+/* ===== Блок иконок – фиксированная ширина 214px ===== */
 .action-icons {
     display: flex;
     align-items: center;
-    justify-content: center;   /* центрируем иконки внутри блока */
+    justify-content: center;
     gap: 16px;
-    width: 214px;             /* как у кнопки входа */
-    margin-left: auto;        /* прижимаем вправо */
+    width: 214px;
+    margin-left: auto;
     flex-shrink: 0;
     box-sizing: border-box;
 }
@@ -380,7 +380,7 @@
     background: #e2eaf3;
 }
 
-/* ===== СЛАЙДЕР (внутри main-container) ===== */
+/* ===== СЛАЙДЕР ===== */
 .slider-section {
     margin: 20px 0 32px 0;
     width: 100%;
@@ -419,7 +419,6 @@
     display: block;
 }
 
-/* Стрелки – поверх изображения, с градиентом от тёмного к прозрачному */
 .slider-arrow {
     position: absolute;
     top: 0;
@@ -447,7 +446,6 @@
     background: linear-gradient(to left, rgba(0, 0, 0, 0.4), transparent);
 }
 
-/* При наведении делаем тёмную часть менее прозрачной */
 .slider-arrow.left:hover {
     background: linear-gradient(to right, rgba(0, 0, 0, 0.65), transparent);
 }
@@ -465,7 +463,6 @@
     pointer-events: none;
 }
 
-/* Точки внутри слайда, внизу по центру */
 .slider-dots-full {
     position: absolute;
     bottom: 24px;
@@ -498,12 +495,85 @@
     transform: scale(1.2);
 }
 
-/* ===== Сетка проектов (главная) ===== */
+/* ============================================================
+   ===== СЕТКА ПРОЕКТОВ: адаптив под все конфигурации =====
+   ============================================================ */
+
+/* 
+   Базовое правило — десктопы и ноутбуки (1101–2300px):
+   • 1280px  → 5 колонок
+   • 1366px  → 5
+   • 1440px  → 5  ← MacBook 14" / Win@133%
+   • 1512px  → 5  ← MacBook Pro 14" (retina)
+   • 1536px  → 5  ← Win 14" @125%
+   • 1680px  → 5
+   • 1920px  → 5  ← Full HD / 14" @80% zoom
+   • 2200px  → 6
+*/
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(200px, 16vw, 300px), 1fr));
+    gap: 16px;
     margin: 32px 0 60px;
+}
+
+/* QHD / 2K / 32" монитор (2560px) → 7 крупных карточек */
+@media (min-width: 2300px) {
+    .projects-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+}
+
+/* Ultrawide / 4K (≥ 3200px) → 8–9 карточек */
+@media (min-width: 3200px) {
+    .projects-grid {
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 24px;
+    }
+}
+
+/* Небольшие ноутбуки (1101–1280px) → 4–5 карточек */
+@media (min-width: 1101px) and (max-width: 1280px) {
+    .projects-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+    }
+}
+
+/* iPad / планшеты в ландшафте (861–1100px) → 3–4 карточки */
+@media (min-width: 861px) and (max-width: 1100px) {
+    .projects-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+    }
+}
+
+/* Планшеты в портрете (601–860px) → 2 колонки */
+@media (min-width: 601px) and (max-width: 860px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin: 24px 0 40px;
+    }
+}
+
+/* Крупные телефоны в ландшафте (481–600px) → 2 колонки */
+@media (min-width: 481px) and (max-width: 600px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 20px 0 32px;
+    }
+}
+
+/* Мобильные (≤ 480px) → 1 колонка */
+@media (max-width: 480px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 16px 0 32px;
+    }
 }
 
 .no-results {
@@ -513,7 +583,7 @@
     color: #6082a8;
 }
 
-/* ===== Адаптивность для главной страницы ===== */
+/* ===== Адаптивность остальных элементов главной ===== */
 @media (max-width: 860px) {
     .main-container {
         padding: 0 20px;
@@ -539,7 +609,7 @@
     .action-icons {
         justify-content: center;
         margin-left: 0;
-        width: 100%;           /* на мобильных растягиваем на всю ширину */
+        width: 100%;
         padding: 4px 0;
     }
     .main-content-wrapper.filter-open {
@@ -581,10 +651,7 @@
     .price-range input {
         width: 100%;
     }
-    .projects-grid {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 20px;
-    }
+    /* ⚠️ Правило .projects-grid отсюда убрано — оно теперь в отдельном блоке выше */
 }
 
 @media (max-width: 600px) {
